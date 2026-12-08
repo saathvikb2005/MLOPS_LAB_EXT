@@ -28,7 +28,9 @@ jobs:
       - name: Train models and generate artifacts
         run: python train.py
 
-      - name: Run tests
+      - name: Run Tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: pytest -q
 
       - name: Build Docker image
